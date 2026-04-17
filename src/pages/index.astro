@@ -1,0 +1,98 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ToolCard from "@/components/ToolCard.astro";
+import { getFeaturedTools, getToolsByCategory, siteMeta } from "@/lib/site-data.js";
+
+const featuredTools = getFeaturedTools();
+const categoryGroups = getToolsByCategory();
+---
+
+<BaseLayout
+  title="Free Online Text Tools for Office & Study | Office Isso Fun"
+  description="Use free online text tools for word counting, case conversion, removing blank lines, and cleaning pasted text. Everything runs in your browser."
+>
+  <section class="hero">
+    <div class="shell hero__grid">
+      <div class="hero__content surface-card">
+        <p class="eyebrow">Search-friendly office text tools</p>
+        <h1>
+          Clean, count, and format text
+          <span class="hero__accent">without leaving the browser</span>
+        </h1>
+        <p class="hero__lede">
+          Office Isso Fun focuses on quick office and study tasks: remove blank lines, normalize pasted text,
+          convert case, and measure text length without accounts, uploads, or bloated workflows.
+        </p>
+        <div class="button-row">
+          <a class="button button--primary" href="/tools/">Browse all tools</a>
+          <a class="button button--secondary" href="/word-counter/">Try Word Counter</a>
+        </div>
+        <ul class="check-list">
+          <li>Pure front-end processing for stronger privacy and lower operating cost</li>
+          <li>Single-purpose pages aligned to clear search intent and long-tail SEO</li>
+          <li>Shared tool templates designed to scale into a larger office utility matrix</li>
+        </ul>
+      </div>
+      <div class="hero__stats">
+        {siteMeta.heroStats.map((item) => (
+          <article class="stat-card">
+            <strong>{item.value}</strong>
+            <p>{item.label}</p>
+          </article>
+        ))}
+        <article class="stat-card stat-card--accent">
+          <strong>Local</strong>
+          <p>All text stays on the device. The product story remains simple and credible.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading">
+      <p class="section-heading__eyebrow">Featured Tools</p>
+      <h2>Start with the highest-intent office text jobs</h2>
+      <p>These tools cover the most immediate cleanup and counting tasks, which makes them the strongest opening set for both users and SEO.</p>
+    </div>
+    <div class="tool-grid">
+      {featuredTools.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading">
+      <p class="section-heading__eyebrow">Tool Groups</p>
+      <h2>Built as a growing matrix, not a random pile of pages</h2>
+    </div>
+    <div class="category-grid">
+      {categoryGroups.map((group) => (
+        <article class="category-card">
+          <h3>{group.name}</h3>
+          <p>{group.description}</p>
+          <ul>
+            {group.tools.map((tool) => (
+              <li>
+                <a href={`/${tool.slug}/`}>{tool.name}</a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading">
+      <p class="section-heading__eyebrow">Why This Structure Works</p>
+      <h2>Product and growth constraints are built into the layout</h2>
+    </div>
+    <div class="principle-grid">
+      {siteMeta.principles.map((item) => (
+        <article class="principle-card">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

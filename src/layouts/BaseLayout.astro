@@ -1,0 +1,57 @@
+---
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import SeoJsonLd from "@/components/SeoJsonLd.astro";
+import { siteMeta } from "@/lib/site-data.js";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  faq?: Array<{ question: string; answer: string }>;
+  isTool?: boolean;
+}
+
+const { title, description, path = Astro.url.pathname, faq = [], isTool = false } = Astro.props;
+const canonicalURL = new URL(path, Astro.site ?? "https://office.isso.fun").href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={siteMeta.title} />
+    <meta name="theme-color" content="#eef4ff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <SeoJsonLd
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+      faq={faq}
+      isTool={isTool}
+    />
+  </head>
+  <body>
+    <div class="page-shell">
+      <Header />
+      <main class="page-main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

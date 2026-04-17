@@ -1,0 +1,33 @@
+---
+import { siteMeta } from "@/lib/site-data.js";
+import { tools } from "@/data/tools.js";
+
+const currentPath = Astro.url.pathname;
+const isToolDetailPage = tools.some((tool) => currentPath === `/${tool.slug}/`);
+
+function isActiveLink(item) {
+  return currentPath === item.href || (item.href === "/tools/" && isToolDetailPage);
+}
+---
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__word">office</span>
+      <span class="brand__dot">.isso.fun</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      {
+        siteMeta.nav.map((item) => (
+          <a
+            class:list={["site-nav__link", isActiveLink(item) && "is-active"]}
+            aria-current={isActiveLink(item) ? "page" : undefined}
+            href={item.href}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

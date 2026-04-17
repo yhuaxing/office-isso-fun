@@ -1,0 +1,15 @@
+{
+  "name": "office-isso-fun",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test",
+    "lint": "node --check astro.config.mjs && node --check src/lib/text-tools.js && node --check src/lib/site-data.js && node --check src/data/tools.js && node --check src/scripts/tool-page.js && node --test"
+  },
+  "dependencies": {
+    "astro": "^6.1.5"
+  }
+}

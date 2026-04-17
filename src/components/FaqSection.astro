@@ -1,0 +1,24 @@
+---
+interface Props {
+  items: Array<{ question: string; answer: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<section class="section">
+  <div class="section-heading">
+    <p class="section-heading__eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+  </div>
+  <div class="faq-list">
+    {
+      items.map((item) => (
+        <article class="faq-card">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

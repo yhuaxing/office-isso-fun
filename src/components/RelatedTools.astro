@@ -1,0 +1,26 @@
+---
+import ToolCard from "@/components/ToolCard.astro";
+import { getRelatedTools } from "@/lib/site-data.js";
+
+interface Props {
+  slugs: string[];
+}
+
+const { slugs } = Astro.props;
+const relatedTools = getRelatedTools(slugs);
+---
+
+{
+  relatedTools.length > 0 && (
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-heading__eyebrow">Keep Going</p>
+        <h2>Related tools for the next cleanup step</h2>
+        <p>Users rarely stop at one action. These nearby tools help continue the task without starting over elsewhere.</p>
+      </div>
+      <div class="tool-grid">
+        {relatedTools.map((tool) => <ToolCard tool={tool} />)}
+      </div>
+    </section>
+  )
+}

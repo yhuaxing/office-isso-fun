@@ -1,0 +1,133 @@
+---
+interface Action {
+  key: string;
+  label: string;
+  tone?: string;
+}
+
+interface Tool {
+  name: string;
+  slug: string;
+  mode: string;
+  live?: boolean;
+  defaultAction?: string;
+  sampleText: string;
+  secondarySampleText?: string;
+  inputLabel: string;
+  inputPlaceholder: string;
+  compareLabel?: string;
+  comparePlaceholder?: string;
+  outputLabel?: string;
+  outputPlaceholder?: string;
+  actions?: Action[];
+  statKeys?: string[];
+}
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+
+const statLabels = {
+  words: "Words",
+  characters: "Characters",
+  compactCharacters: "Without spaces",
+  lines: "Lines",
+  paragraphs: "Paragraphs",
+  sentences: "Sentences",
+  readingTime: "Reading time"
+};
+---
+
+<section class="tool-workspace" aria-label={`${tool.name} workspace`}>
+  <div
+    class="tool-console"
+    data-tool-root
+    data-live={tool.live ? "true" : "false"}
+    data-default-action={tool.defaultAction}
+    data-sample-text={tool.sampleText}
+    data-secondary-sample-text={tool.secondarySampleText}
+  >
+    {
+      tool.mode === "stats" ? (
+        <div class="tool-console__single">
+          <label class="tool-field">
+            <span>{tool.inputLabel}</span>
+            <textarea data-source placeholder={tool.inputPlaceholder}></textarea>
+          </label>
+        </div>
+      ) : tool.mode === "compare" ? (
+        <div class="tool-console__grid tool-console__grid--compare">
+          <label class="tool-field">
+            <span>{tool.inputLabel}</span>
+            <textarea data-source placeholder={tool.inputPlaceholder}></textarea>
+          </label>
+          <label class="tool-field">
+            <span>{tool.compareLabel}</span>
+            <textarea data-compare-source placeholder={tool.comparePlaceholder}></textarea>
+          </label>
+          <label class="tool-field">
+            <span>{tool.outputLabel}</span>
+            <textarea data-output placeholder={tool.outputPlaceholder}></textarea>
+          </label>
+        </div>
+      ) : (
+        <div class="tool-console__grid">
+          <label class="tool-field">
+            <span>{tool.inputLabel}</span>
+            <textarea data-source placeholder={tool.inputPlaceholder}></textarea>
+          </label>
+          <label class="tool-field">
+            <span>{tool.outputLabel}</span>
+            <textarea data-output placeholder={tool.outputPlaceholder}></textarea>
+          </label>
+        </div>
+      )
+    }
+
+    <div class="tool-console__actions">
+      {
+        tool.actions?.map((action) => (
+          <button
+            class:list={["button", action.tone === "primary" ? "button--primary" : "button--secondary"]}
+            type="button"
+            data-apply={action.key}
+          >
+            {action.label}
+          </button>
+        ))
+      }
+      {tool.mode === "transform" && (
+        <button class="button button--secondary" type="button" data-copy-output>
+          Copy Result
+        </button>
+      )}
+      <button class="button button--secondary" type="button" data-sample>
+        Use Sample
+      </button>
+      <button class="button button--ghost" type="button" data-clear>
+        Clear
+      </button>
+    </div>
+
+    {
+      tool.statKeys && tool.statKeys.length > 0 && (
+        <div class="metric-grid">
+          {tool.statKeys.map((key) => (
+            <article class="metric-card">
+              <strong data-stat={key}>0</strong>
+              <span>{statLabels[key]}</span>
+            </article>
+          ))}
+        </div>
+      )
+    }
+
+    <p class="tool-status" data-status></p>
+  </div>
+</section>
+
+<script>
+  import "../scripts/tool-page.js";
+</script>

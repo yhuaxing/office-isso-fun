@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ToolCard from "@/components/ToolCard.astro";
+import { getToolsByCategory } from "@/lib/site-data.js";
+
+const groups = getToolsByCategory();
+---
+
+<BaseLayout
+  title="All Online Text Tools | Office Isso Fun"
+  description="Browse free online text tools for counting words, converting case, removing blank lines, sorting text, reversing text, and more."
+>
+  <section class="hero hero--compact">
+    <div class="shell">
+      <div class="surface-card hero__content hero__content--wide">
+        <p class="eyebrow">Tool Directory</p>
+        <h1>Choose a single-purpose tool and finish the job fast</h1>
+        <p class="hero__lede">
+          Every page targets one clear task, one search intent, and one obvious action. Browse by category below and jump straight into the page that matches what you need.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section">
+    {groups.map((group) => (
+      <div class="group-block">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="section-heading__eyebrow">{group.name}</p>
+            <h2>{group.description}</h2>
+          </div>
+          <p class="section-heading__note">{group.tools.length} tools in this group</p>
+        </div>
+        <div class="tool-grid">
+          {group.tools.map((tool) => <ToolCard tool={tool} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

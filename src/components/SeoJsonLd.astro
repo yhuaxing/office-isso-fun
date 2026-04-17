@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalURL: string;
+  faq?: Array<{ question: string; answer: string }>;
+  isTool?: boolean;
+}
+
+const { title, description, canonicalURL, faq = [], isTool = false } = Astro.props;
+
+const graph = [
+  {
+    "@context": "https://schema.org",
+    "@type": isTool ? "WebApplication" : "WebSite",
+    name: title,
+    description,
+    url: canonicalURL,
+    applicationCategory: isTool ? "BusinessApplication" : undefined,
+    operatingSystem: isTool ? "Any" : undefined
+  }
+];
+
+if (faq.length > 0) {
+  graph.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
+  });
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
