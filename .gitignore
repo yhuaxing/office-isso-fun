@@ -3,4 +3,5 @@ dist
 .astro
 .vite
 .worktrees
+.superpowers
 .DS_Store
