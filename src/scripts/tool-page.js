@@ -1,3 +1,4 @@
+import { count } from "../lib/count.js";
 import {
   convertCase,
   countCharacters,
@@ -64,6 +65,29 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
   const summary = root.querySelector("[data-list-summary]");
   const live = root.getAttribute("data-live") === "true";
 
+  const tool = root.dataset.tool;
+  const mark = stage => count(tool, stage);
+  mark("view");
+
+  let sample = false;
+  let hasResult = false;
+
+  function measure(update) {
+    const started = !sample && Boolean(source?.value.trim() || compareSource?.value.trim());
+    const enough = started && Boolean(source?.value.trim()) &&
+      (!compareSource || Boolean(compareSource.value.trim()));
+    if (started) mark("start");
+    hasResult = false;
+    try {
+      update();
+      hasResult = enough && (!output || Boolean(output.value));
+      if (hasResult) mark("ready");
+    } catch (error) {
+      if (started) mark("error");
+      throw error;
+    }
+  }
+
   function setStatus(message) {
     if (status) {
       status.textContent = message;
@@ -110,6 +134,10 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
   }
 
   function handleLiveUpdate() {
+    measure(updateLiveResult);
+  }
+
+  function updateLiveResult() {
     updateStats();
 
     if (live && output) {
@@ -128,10 +156,21 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
     handleLiveUpdate();
   });
 
-  source?.addEventListener("input", handleLiveUpdate);
-  compareSource?.addEventListener("input", handleLiveUpdate);
+  function handleInput() {
+    sample = false;
+    if (!live && output) {
+      output.value = "";
+      setStatus("");
+    }
+    handleLiveUpdate();
+  }
+
+  source?.addEventListener("input", handleInput);
+  compareSource?.addEventListener("input", handleInput);
 
   clearButton?.addEventListener("click", () => {
+    sample = false;
+    hasResult = false;
     if (source) {
       source.value = "";
     }
@@ -149,6 +188,9 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
   });
 
   sampleButton?.addEventListener("click", () => {
+    sample = true;
+    hasResult = false;
+    if (output) output.value = "";
     if (source) {
       source.value = sampleText;
     }
@@ -173,7 +215,7 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
       const action = button.getAttribute("data-apply");
       if (action) {
         root.setAttribute("data-default-action", action);
-        applyProcessor(action);
+        measure(() => applyProcessor(action));
       }
     });
   }
@@ -184,10 +226,13 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
       return;
     }
 
+    const realResult = hasResult;
     try {
       await navigator.clipboard.writeText(output.value);
+      if (realResult) mark("copy");
       setStatus("Result copied to your clipboard.");
     } catch {
+      if (realResult) mark("copy_error");
       output.focus();
       output.select();
       setStatus("Clipboard access failed. Please copy the result manually.");

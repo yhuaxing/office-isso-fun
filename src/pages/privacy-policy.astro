@@ -25,9 +25,15 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         <p>
           The text you paste into the current tool set is processed on your device. The site is intentionally built to avoid uploading normal text input to a server for counting, formatting, or cleanup tasks.
         </p>
-        <h2>Analytics and ads</h2>
+        <h2>Tool usage counts</h2>
         <p>
-          Future versions of the site may include analytics or advertising integrations to understand traffic and support the product. If those are added, this page should be updated to describe what is collected and why.
+          To find where tools fail, our pages send a tool label and a fixed action to isso.fun.
+        Actions include page views, tool clicks, starts, results, errors, cancellations, file selections,
+        download clicks and clipboard success or failure. We keep daily totals without cookies or visitor IDs.
+        These counters exclude text, file names, file contents, search terms, IP addresses and error messages.
+        We remove totals older than 90 days as new days arrive. We skip these requests when Global Privacy
+        Control or Do Not Track is enabled. As with normal page requests, our host can receive technical
+        information such as an IP address to deliver the service.
         </p>
         <h2>Third-party links</h2>
         <p>
