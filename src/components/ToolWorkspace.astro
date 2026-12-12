@@ -49,6 +49,13 @@ const statLabels = {
     data-sample-text={tool.sampleText}
     data-secondary-sample-text={tool.secondarySampleText}
   >
+    {tool.slug === "remove-duplicate-lines" && (
+      <div class="list-settings">
+        <label><input type="checkbox" data-tidy /> Trim ends and remove blank lines</label>
+        <label><input type="checkbox" data-ignore-case /> Ignore case</label>
+        <button type="button" data-reset-options>Reset options</button>
+      </div>
+    )}
     {
       tool.mode === "stats" ? (
         <div class="tool-console__single">
@@ -69,7 +76,7 @@ const statLabels = {
           </label>
           <label class="tool-field">
             <span>{tool.outputLabel}</span>
-            <textarea data-output placeholder={tool.outputPlaceholder}></textarea>
+            <textarea data-output readonly placeholder={tool.outputPlaceholder}></textarea>
           </label>
         </div>
       ) : (
@@ -80,15 +87,18 @@ const statLabels = {
           </label>
           <label class="tool-field">
             <span>{tool.outputLabel}</span>
-            <textarea data-output placeholder={tool.outputPlaceholder}></textarea>
+            <textarea data-output readonly placeholder={tool.outputPlaceholder}></textarea>
           </label>
         </div>
       )
     }
 
+    {tool.slug === "remove-duplicate-lines" && (
+      <output class="list-summary" data-list-summary aria-live="polite"></output>
+    )}
     <div class="tool-console__actions">
       {
-        tool.actions?.map((action) => (
+        tool.slug !== "remove-duplicate-lines" && tool.actions?.map((action) => (
           <button
             class:list={["button", action.tone === "primary" ? "button--primary" : "button--secondary"]}
             type="button"
@@ -98,8 +108,8 @@ const statLabels = {
           </button>
         ))
       }
-      {tool.mode === "transform" && (
-        <button class="button button--secondary" type="button" data-copy-output>
+      {tool.mode !== "stats" && (
+        <button class:list={["button", tool.slug === "remove-duplicate-lines" ? "button--primary" : "button--secondary"]} type="button" data-copy-output>
           Copy Result
         </button>
       )}
@@ -124,7 +134,7 @@ const statLabels = {
       )
     }
 
-    <p class="tool-status" data-status></p>
+    <p class="tool-status" role="status" data-status></p>
   </div>
 </section>
 

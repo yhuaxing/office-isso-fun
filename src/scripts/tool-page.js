@@ -9,7 +9,7 @@ import {
   estimateReadingTime,
   normalizeTextCase,
   removeBlankLines,
-  removeDuplicateLines,
+  cleanList,
   removeExtraSpaces,
   cleanBulletList,
   convertLineBreaks,
@@ -27,7 +27,6 @@ const processors = {
   "normalize-text-case": normalizeTextCase,
   "remove-extra-spaces": removeExtraSpaces,
   "remove-blank-lines": removeBlankLines,
-  "remove-duplicate-lines": removeDuplicateLines,
   "clean-bullet-list": cleanBulletList,
   "line-break-spaces": (text) => convertLineBreaks(text, "spaces"),
   "line-break-commas": (text) => convertLineBreaks(text, "commas"),
@@ -60,6 +59,9 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
   const status = root.querySelector("[data-status]");
   const sampleText = root.getAttribute("data-sample-text") || "";
   const secondarySampleText = root.getAttribute("data-secondary-sample-text") || "";
+  const tidy = root.querySelector("[data-tidy]");
+  const ignoreCase = root.querySelector("[data-ignore-case]");
+  const summary = root.querySelector("[data-list-summary]");
   const live = root.getAttribute("data-live") === "true";
 
   function setStatus(message) {
@@ -88,6 +90,15 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
       return;
     }
 
+    if (processorKey === "remove-duplicate-lines" && summary) {
+      const result = cleanList(source.value, { tidy: tidy.checked, ignoreCase: ignoreCase.checked });
+      output.value = result.text;
+      summary.textContent = "Kept " + result.kept + " · Duplicates removed " + result.duplicates +
+        " · Empty rows trimmed " + result.blanks;
+      setStatus("");
+      return;
+    }
+
     const processor = processors[processorKey];
 
     if (!processor) {
@@ -109,6 +120,14 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
     }
   }
 
+  tidy?.addEventListener("change", handleLiveUpdate);
+  ignoreCase?.addEventListener("change", handleLiveUpdate);
+  root.querySelector("[data-reset-options]")?.addEventListener("click", () => {
+    tidy.checked = false;
+    ignoreCase.checked = false;
+    handleLiveUpdate();
+  });
+
   source?.addEventListener("input", handleLiveUpdate);
   compareSource?.addEventListener("input", handleLiveUpdate);
 
@@ -125,6 +144,7 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
     }
 
     updateStats();
+    if (summary) handleLiveUpdate();
     setStatus("Text cleared.");
   });
 
@@ -168,6 +188,8 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
       await navigator.clipboard.writeText(output.value);
       setStatus("Result copied to your clipboard.");
     } catch {
+      output.focus();
+      output.select();
       setStatus("Clipboard access failed. Please copy the result manually.");
     }
   });

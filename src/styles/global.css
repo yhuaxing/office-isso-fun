@@ -592,3 +592,76 @@ textarea {
     bottom: -6px;
   }
 }
+
+.tool-intro {
+  padding: clamp(24px, 4vw, 48px) 0 32px;
+}
+
+.tool-intro h1 {
+  max-width: none;
+  margin: 10px 0;
+  line-height: 1.07;
+  font-size: clamp(1.85rem, 4vw, 3.4rem);
+}
+
+.tool-intro p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tool-guide {
+  margin-top: 36px;
+}
+
+.tool-guide h2 {
+  font-size: 1.5rem;
+}
+
+.list-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.list-settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.list-settings input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.list-settings button {
+  background: transparent;
+  color: var(--brand);
+  border: 0;
+  padding: 5px 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.list-summary {
+  display: block;
+  margin-top: 16px;
+  color: var(--brand-strong);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+@media (max-width: 960px) {
+  .tool-console textarea {
+    min-height: 150px;
+    height: 18vh;
+  }
+}

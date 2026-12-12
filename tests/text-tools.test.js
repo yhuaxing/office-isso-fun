@@ -14,6 +14,7 @@ import {
   removeExtraSpaces,
   removeBlankLines,
   removeDuplicateLines,
+  cleanList,
   cleanBulletList,
   convertLineBreaks,
   slugifyText,
@@ -173,4 +174,22 @@ test("getToolBySlug returns compare-mode metadata for text diff", () => {
 
   assert.equal(tool?.mode, "compare");
   assert.equal(tool?.name, "Text Diff");
+});
+
+test("exact deduplication preserves order, case and whitespace", () => {
+  const input = "Ada\r\n Ada \r\n\r\nBOB\r\nAda\r\nbob";
+  assert.equal(removeDuplicateLines(input), "Ada\n Ada \n\nBOB\nbob");
+  assert.equal(cleanList(input, { tidy: true }).text, "Ada\nBOB\nbob");
+  assert.deepEqual(cleanList(input, { tidy: true, ignoreCase: true }),
+    { text: "Ada\nBOB", kept: 2, blanks: 1, duplicates: 3 });
+});
+
+test("tidying is idempotent, preserves internal spaces and supports mixed line endings", () => {
+  const tidy = text => cleanList(text, { tidy: true });
+  const result = tidy(" 张三\r张三\nLee  Joy\nLee Joy\r\n  ");
+  assert.equal(result.text, "张三\nLee  Joy\nLee Joy");
+  assert.equal(tidy(result.text).text, result.text);
+  assert.equal(tidy("").kept, 0);
+  assert.equal(tidy(" \r\n ").blanks, 2);
+  assert.equal(tidy("item\n".repeat(10000)).duplicates, 9999);
 });

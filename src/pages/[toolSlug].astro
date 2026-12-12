@@ -20,27 +20,30 @@ const { tool } = Astro.props;
 ---
 
 <BaseLayout title={tool.title} description={tool.description} faq={tool.faqs} isTool={true}>
-  <section class="hero hero--tool">
-    <div class="shell hero__grid">
+  <div class="shell">
+    <div class="tool-intro">
+      <p class="eyebrow">{tool.eyebrow}</p>
+      <h1>{tool.heroTitle}</h1>
+      <p>{tool.shortDescription}</p>
+    </div>
+
+    <ToolWorkspace tool={tool} />
+
+    <section class="hero__grid tool-guide">
       <div class="surface-card hero__content">
-        <p class="eyebrow">{tool.eyebrow}</p>
-        <h1>{tool.heroTitle}</h1>
+        <h2>How it works</h2>
         <p class="hero__lede">{tool.intro}</p>
         <ul class="check-list">
           {tool.highlights.map((item) => <li>{item}</li>)}
         </ul>
       </div>
       <div class="surface-card hero__side">
-        <p class="hero-side__label">How to use it</p>
+        <h2>Step by step</h2>
         <ol class="step-list">
           {tool.steps.map((step) => <li>{step}</li>)}
         </ol>
       </div>
-    </div>
-  </section>
-
-  <div class="shell">
-    <ToolWorkspace tool={tool} />
+    </section>
 
     <FaqSection items={tool.faqs} />
 

@@ -403,14 +403,14 @@ export const tools = [
     title: "Remove Duplicate Lines from Text Online",
     description: "Remove duplicate lines from text online while keeping the first occurrence order. Clean lists, exports, and copied data in your browser.",
     eyebrow: "Remove Duplicate Lines",
-    heroTitle: "Keep unique lines and remove repeated entries fast",
+    heroTitle: "Remove duplicate lines from a list",
     intro: "This duplicate line remover is useful for cleaning copied lists, tag sets, email lists, or repeated notes. It keeps the first version of each line and removes later duplicates.",
-    shortDescription: "Keep the first instance of each line and remove repeats in seconds.",
+    shortDescription: "Paste one item per line. Keep the first occurrence in its original order.",
     inputLabel: "Input text",
     inputPlaceholder: "Paste one item per line...",
     outputLabel: "Unique lines",
     outputPlaceholder: "Unique lines appear here...",
-    sampleText: "apple\nbanana\napple\npear\nbanana",
+    sampleText: "Ada\n Ada \n\nBOB\nAda\nbob",
     defaultAction: "remove-duplicate-lines",
     live: true,
     actions: [
@@ -427,6 +427,10 @@ export const tools = [
       "Copy the unique-line result after duplicates are removed."
     ],
     faqs: [
+      {
+        question: "How do spaces and capital letters affect matching?",
+        answer: "By default each line must match exactly, including spaces. Try the sample and enable trimming to get Ada, BOB and bob on separate lines. Enable Ignore case to keep only Ada and BOB. Spaces inside a name stay intact. Reset options to return to exact matching."
+      },
       {
         question: "Does it sort the lines too?",
         answer: "No. It only removes repeated lines and preserves the order of the first occurrence."
@@ -752,9 +756,9 @@ export const tools = [
     title: "Text Diff Online | Compare Two Text Blocks Fast",
     description: "Compare two text blocks online for free. See common lines and lines unique to each text directly in your browser.",
     eyebrow: "Text Diff",
-    heroTitle: "Compare two text blocks without leaving the browser",
+    heroTitle: "Compare two lists line by line",
     intro: "This text diff tool provides a lightweight comparison summary for two text blocks. It highlights the lines they share and the lines that only appear on one side, which is useful for notes, drafts, and copied lists.",
-    shortDescription: "Compare two text blocks and summarize line differences.",
+    shortDescription: "See which lines appear in only one list. Order, duplicates and surrounding spaces are ignored.",
     inputLabel: "First text",
     inputPlaceholder: "Paste the first text block...",
     compareLabel: "Second text",

@@ -144,19 +144,31 @@ export function removeBlankLines(text) {
     .join("\n");
 }
 
-export function removeDuplicateLines(text) {
+export function cleanList(text, { tidy = false, ignoreCase = false } = {}) {
   const seen = new Set();
-  const lines = splitLines(normalizeLineEndings(text));
+  const kept = [];
+  const lines = text ? text.split(/\r\n?|\n/) : [];
+  let blanks = 0;
+  let duplicates = 0;
+  for (const raw of lines) {
+    const line = tidy ? raw.trim() : raw;
+    if (tidy && !line) {
+      blanks++;
+      continue;
+    }
+    const key = ignoreCase ? line.toLowerCase() : line;
+    if (seen.has(key)) {
+      duplicates++;
+      continue;
+    }
+    seen.add(key);
+    kept.push(line);
+  }
+  return { text: kept.join("\n"), kept: kept.length, blanks, duplicates };
+}
 
-  return lines
-    .filter((line) => {
-      if (seen.has(line)) {
-        return false;
-      }
-      seen.add(line);
-      return true;
-    })
-    .join("\n");
+export function removeDuplicateLines(text) {
+  return cleanList(text).text;
 }
 
 export function cleanBulletList(text) {
@@ -206,9 +218,9 @@ export function diffText(firstText, secondText) {
 
   const secondSet = new Set(secondLines);
   const firstSet = new Set(firstLines);
-  const onlyInFirst = firstLines.filter((line, index) => !secondSet.has(line) && firstLines.indexOf(line) === index);
-  const onlyInSecond = secondLines.filter((line, index) => !firstSet.has(line) && secondLines.indexOf(line) === index);
-  const common = firstLines.filter((line, index) => secondSet.has(line) && firstLines.indexOf(line) === index);
+  const onlyInFirst = [...firstSet].filter((line) => !secondSet.has(line));
+  const onlyInSecond = [...secondSet].filter((line) => !firstSet.has(line));
+  const common = [...firstSet].filter((line) => secondSet.has(line));
 
   return [
     `Common lines: ${common.length}`,
