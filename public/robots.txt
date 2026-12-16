@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://office.isso.fun/sitemap-index.xml
+Sitemap: https://office.isso.fun/sitemap.xml

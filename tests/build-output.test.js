@@ -21,6 +21,7 @@ test("map covers every text tool and omits the error document", () => {
   for (const tool of tools) assert.ok(map.includes("<loc>https://office.isso.fun/" + tool.slug + "/</loc>"));
   assert.doesNotMatch(map, /\/404/);
   assert.match(read("404.html"), /noindex/);
-  assert.match(read("robots.txt"), /Sitemap: https:\/\/office.isso.fun\/sitemap-index.xml/);
+  assert.match(read("robots.txt"), /Sitemap: https:\/\/office.isso.fun\/sitemap\.xml/);
+  assert.equal(read("sitemap.xml"), map);
   assert.match(read("sitemap-index.xml"), /sitemap-0.xml/);
 });
