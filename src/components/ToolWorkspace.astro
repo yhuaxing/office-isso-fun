@@ -11,6 +11,8 @@ interface Tool {
   mode: string;
   live?: boolean;
   defaultAction?: string;
+  sampleTitle: string;
+  sampleNote: string;
   sampleText: string;
   secondarySampleText?: string;
   inputLabel: string;
@@ -136,9 +138,33 @@ const statLabels = {
     }
 
     <p class="tool-status" role="status" data-status></p>
+    <aside class="sample-guide">
+      <h2>Try the sample · {tool.sampleTitle}</h2>
+      <p>{tool.sampleNote}</p>
+      {tool.slug === "remove-duplicate-lines" && (
+        <a href="https://isso.fun/workflows/remove-duplicate-excel-rows/">Inspect all three results and download the spreadsheet rows →</a>
+      )}
+    </aside>
   </div>
 </section>
 
 <script>
   import "../scripts/tool-page.js";
 </script>
+
+<style>
+  .sample-guide {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.6;
+    padding-top: 1rem;
+  }
+  .sample-guide h2 {
+    color: var(--text);
+    font-size: 1rem;
+    margin: 0;
+  }
+  .sample-guide p { margin: .35rem 0; }
+  .sample-guide a { color: var(--brand-strong); text-decoration: underline; }
+</style>

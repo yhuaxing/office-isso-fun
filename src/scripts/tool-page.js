@@ -188,6 +188,12 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
   });
 
   sampleButton?.addEventListener("click", () => {
+    if (!sample && (source?.value || compareSource?.value)) {
+      setStatus("Your text is still here. Copy it somewhere safe and clear the fields to load a sample.");
+      return;
+    }
+    if (tidy) tidy.checked = false;
+    if (ignoreCase) ignoreCase.checked = false;
     sample = true;
     hasResult = false;
     if (output) output.value = "";
@@ -207,7 +213,8 @@ for (const root of document.querySelectorAll("[data-tool-root]")) {
       }
     }
 
-    setStatus("Sample text inserted.");
+    setStatus("Sample loaded. Check the example below.");
+    source?.focus({ preventScroll: true });
   });
 
   for (const button of applyButtons) {
